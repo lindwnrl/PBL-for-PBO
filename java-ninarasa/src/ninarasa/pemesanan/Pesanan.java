@@ -1,17 +1,18 @@
+
 package ninarasa.pemesanan;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 
-import ninarasa.login.Pelanggan;
+import nimie_login.model.Pengguna;
 import ninarasa.pemesanan.exception.PemesananException;
 
-/** Satu pesanan pelanggan beserta baris-barisnya. */
+/** Satu pesanan pengguna beserta baris-barisnya. */
 public class Pesanan {
 
     private final int id;
-    private final Pelanggan pelanggan;
+    private final Pengguna pengguna;
     private final JenisPesanan jenis;
     private final String meja;
     private final String catatan;
@@ -19,13 +20,13 @@ public class Pesanan {
     private final Instant dibuatPada;
     private StatusPesanan status;
 
-    public Pesanan(int id, Pelanggan pelanggan, JenisPesanan jenis, String meja,
+    public Pesanan(int id, Pengguna pengguna, JenisPesanan jenis, String meja,
                    String catatan, List<ItemPesanan> items) {
         if (id <= 0) {
             throw new IllegalArgumentException("Id pesanan harus positif.");
         }
-        if (pelanggan == null) {
-            throw new IllegalArgumentException("Pelanggan wajib diisi.");
+        if (pengguna == null) {
+            throw new IllegalArgumentException("Pengguna wajib diisi.");
         }
         if (jenis == null) {
             throw new IllegalArgumentException("Jenis pesanan wajib diisi.");
@@ -44,7 +45,7 @@ public class Pesanan {
         }
 
         this.id = id;
-        this.pelanggan = pelanggan;
+        this.pengguna = pengguna;
         this.jenis = jenis;
         this.meja = mejaBersih;
         this.catatan = (catatan == null || catatan.isBlank()) ? null : catatan.trim();
@@ -78,8 +79,8 @@ public class Pesanan {
         return id;
     }
 
-    public Pelanggan getPelanggan() {
-        return pelanggan;
+    public Pengguna getPengguna() {
+        return pengguna;
     }
 
     public JenisPesanan getJenis() {

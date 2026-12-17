@@ -1,17 +1,18 @@
+
 package ninarasa.reservasi;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-import ninarasa.login.Pelanggan;
+import nimie_login.model.Pengguna;
 
-/** Satu baris reservasi meja. Selama statusnya AKTIF, meja itu milik pelanggan ini. */
+/** Satu baris reservasi meja. Selama statusnya AKTIF, meja itu milik pengguna ini. */
 public class Reservasi {
 
     private final int id;
     private final Meja meja;
-    private final Pelanggan pelanggan;
+    private final Pengguna pengguna;
     private String namaPemesan;
     private int jumlahOrang;
     private LocalDate tanggal;
@@ -19,11 +20,11 @@ public class Reservasi {
     private StatusReservasi status;
     private Instant dirilisPada;
 
-    public Reservasi(int id, Meja meja, Pelanggan pelanggan, String namaPemesan,
+    public Reservasi(int id, Meja meja, Pengguna pengguna, String namaPemesan,
                      int jumlahOrang, LocalDate tanggal, LocalTime waktu) {
         this.id = id;
         this.meja = meja;
-        this.pelanggan = pelanggan;
+        this.pengguna = pengguna;
         this.namaPemesan = namaPemesan;
         this.jumlahOrang = jumlahOrang;
         this.tanggal = tanggal;
@@ -31,15 +32,16 @@ public class Reservasi {
         this.status = StatusReservasi.AKTIF;
     }
 
-    /** Booking ulang meja yang sama: rinciannya diperbarui, bukan baris baru. */
-    public void ubah(String namaPemesan, int jumlahOrang, LocalDate tanggal, LocalTime waktu) {
+    /** Booking ulang meja yang sama: rinciannya diperbarui. */
+    public void ubah(String namaPemesan, int jumlahOrang,
+                     LocalDate tanggal, LocalTime waktu) {
         this.namaPemesan = namaPemesan;
         this.jumlahOrang = jumlahOrang;
         this.tanggal = tanggal;
         this.waktu = waktu;
     }
 
-    /** Melepas meja. Tidak melakukan apa-apa bila sudah dilepas sebelumnya. */
+    /** Melepas meja. */
     public void lepas() {
         if (status == StatusReservasi.AKTIF) {
             status = StatusReservasi.SELESAI;
@@ -59,8 +61,8 @@ public class Reservasi {
         return meja;
     }
 
-    public Pelanggan getPelanggan() {
-        return pelanggan;
+    public Pengguna getPengguna() {
+        return pengguna;
     }
 
     public String getNamaPemesan() {

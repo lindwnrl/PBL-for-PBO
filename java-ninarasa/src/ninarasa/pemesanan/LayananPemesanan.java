@@ -1,3 +1,4 @@
+
 package ninarasa.pemesanan;
 
 import java.util.ArrayList;
@@ -5,9 +6,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import ninarasa.login.Akun;
-import ninarasa.login.Admin;
-import ninarasa.login.Pelanggan;
+import nimie_login.model.User;
+import nimie_login.model.Pengguna;
 import ninarasa.pemesanan.exception.PemesananException;
 import ninarasa.pemesanan.exception.StokTidakCukupException;
 import ninarasa.reservasi.LayananReservasi;
@@ -27,15 +27,13 @@ public class LayananPemesanan {
         daftarMenu.put(menu.getId(), menu);
     }
 
-    public Pesanan buatPesanan(Pelanggan pelanggan, JenisPesanan jenis, List<ItemPesanan> items,
-                               String catatan, LayananReservasi layananReservasi)
+    public Pesanan buatPesanan(Pengguna pengguna, JenisPesanan jenis,
+                               List<ItemPesanan> items, String catatan,
+                               LayananReservasi layananReservasi)
             throws PemesananException {
 
-        if (pelanggan == null) {
+        if (pengguna == null) {
             throw new PemesananException("Login diperlukan.");
-        }
-        if (!pelanggan.profilLengkap()) {
-            throw new PemesananException("Lengkapi profil Anda terlebih dahulu sebelum memesan.");
         }
         if (jenis == null) {
             throw new PemesananException("Jenis pesanan tidak dikenal.");
@@ -45,7 +43,7 @@ public class LayananPemesanan {
         }
 
         String meja = null;
-        Reservasi reservasiAktif = layananReservasi.aktifUntuk(pelanggan);
+        Reservasi reservasiAktif = layananReservasi.aktifUntuk(pengguna);
 
         if (jenis == JenisPesanan.DINE_IN) {
             if (reservasiAktif == null) {
@@ -79,7 +77,7 @@ public class LayananPemesanan {
             entri.getKey().kurangiStok(entri.getValue());
         }
 
-        Pesanan pesanan = new Pesanan(nomorPesanan++, pelanggan, jenis, meja, catatan, items);
+        Pesanan pesanan = new Pesanan(nomorPesanan++, pengguna, jenis, meja, catatan, items);
         daftarPesanan.put(pesanan.getId(), pesanan);
 
         // Takeaway melepas meja setelah pesanan berhasil dibuat, bukan sebelumnya:
@@ -95,8 +93,8 @@ public class LayananPemesanan {
      * Admin menandai pesanan yang sudah dibayar sebagai selesai (disajikan).
      * Hanya admin; owner tidak bisa (sama seperti api/admin/orders.php).
      */
-    public void selesaikan(Akun pelaku, Pesanan pesanan) throws PemesananException {
-        if (!(pelaku instanceof Admin)) {
+    public void selesaikan(User pelaku, Pesanan pesanan) throws PemesananException {
+        if (pelaku == null || !"admin".equals(pelaku.getRole())) {
             throw new PemesananException("Hanya admin yang dapat menyelesaikan pesanan.");
         }
         if (pesanan == null) {
